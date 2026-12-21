@@ -2,10 +2,7 @@ package com.example.students.controller;
 
 
 import com.example.students.model.StudentModel;
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,5 +31,27 @@ public class Student {
             }
         }
         return null;
+    }
+
+    @PostMapping("/students")
+    public List<StudentModel> createStudent(@RequestBody StudentModel newStudent) {
+
+        boolean exists = false;
+
+        for (StudentModel student: students) {
+            if (student.getId() == newStudent.getId()) {
+               exists = true;
+            }
+
+        }
+        if (!exists) {
+            students.add(
+                    new StudentModel(
+                            newStudent.getId(), newStudent.getFirstName(),
+                            newStudent.getLastName(),newStudent.getGPA()
+                    ));
+            return students;
+        }
+        return students; // just return all the students if someone submits a student with a same id
     }
 }
