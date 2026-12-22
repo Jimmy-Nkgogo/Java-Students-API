@@ -2,6 +2,8 @@ package com.example.students.controller;
 
 
 import com.example.students.model.StudentModel;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -18,19 +20,19 @@ public class Student {
     }
 
     @GetMapping("/students")
-    public List<StudentModel> getAllStudents() {
-        return students;
+    public ResponseEntity<List<StudentModel>> getAllStudents() {
+        return ResponseEntity.ok(students);
     }
 
     @GetMapping("/students/{id}")
-    public StudentModel getStudent(@PathVariable int id) {
+    public ResponseEntity<?> getStudent(@PathVariable int id) {
 
         for (StudentModel student: students) {
             if (student.getId() == id) {
-                return student;
+                return ResponseEntity.ok(student);
             }
         }
-        return null;
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student with ID: " + id +" not found.");
     }
 
     @PostMapping("/students")
