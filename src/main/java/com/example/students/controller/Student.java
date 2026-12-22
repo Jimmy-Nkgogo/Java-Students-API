@@ -55,7 +55,7 @@ public class Student {
         return students; // just return all the students if someone submits a student with a same id
     }
 
-    @PutMapping("students/{id}")
+    @PutMapping("/students/{id}")
     public List<StudentModel> updateStudent(@PathVariable int id, @RequestBody StudentModel updatedStudent) {
 
         for (StudentModel student: students) {
@@ -67,5 +67,12 @@ public class Student {
         }
 
         return students; // return all the students if nothing is updated
+    }
+
+    @DeleteMapping("/students/{id}")
+    public List<StudentModel> deleteStudent(@PathVariable int id) {
+
+        students.removeIf(student -> student.getId() == id);
+        return students;
     }
 }
