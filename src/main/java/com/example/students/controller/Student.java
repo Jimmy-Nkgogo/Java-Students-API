@@ -43,6 +43,7 @@ public class Student {
         for (StudentModel student: students) {
             if (student.getId() == newStudent.getId()) {
                 exists = true;
+                break;
             }
 
         }
@@ -58,23 +59,28 @@ public class Student {
     }
 
     @PutMapping("/students/{id}")
-    public List<StudentModel> updateStudent(@PathVariable int id, @RequestBody StudentModel updatedStudent) {
+    public ResponseEntity<?> updateStudent(@PathVariable int id, @RequestBody StudentModel updatedStudent) {
 
         for (StudentModel student: students) {
             if (student.getId() == id) {
+
                 student.setFirstName(updatedStudent.getFirstName());
                 student.setLastName(updatedStudent.getLastName());
                 student.setGPA(updatedStudent.getGPA());
+                ResponseEntity.ok(student);
             }
         }
 
-        return students; // return all the students if nothing is updated
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
     @DeleteMapping("/students/{id}")
-    public List<StudentModel> deleteStudent(@PathVariable int id) {
+    public ResponseEntity<Void> deleteStudent(@PathVariable int id) {
 
-        students.removeIf(student -> student.getId() == id);
-        return students;
+        boolean removed = students.removeIf(student -> student.getId() == id);
+        if (removed) {
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        }
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 }
