@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class Student {
 
@@ -67,7 +68,7 @@ public class Student {
                 student.setFirstName(updatedStudent.getFirstName());
                 student.setLastName(updatedStudent.getLastName());
                 student.setGPA(updatedStudent.getGPA());
-                ResponseEntity.ok(student);
+                return ResponseEntity.ok(student);
             }
         }
 

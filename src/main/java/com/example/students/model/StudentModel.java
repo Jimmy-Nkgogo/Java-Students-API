@@ -41,6 +41,10 @@ public class StudentModel {
         return this.lastName;
     }
 
+    public String getEmail() {
+        return this.firstName.toLowerCase() + this.lastName.toLowerCase() + "@varsity.com";
+    }
+
     public double getGPA() {
         return this.gpa;
     }
