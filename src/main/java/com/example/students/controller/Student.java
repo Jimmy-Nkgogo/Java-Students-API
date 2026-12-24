@@ -25,24 +25,24 @@ public class Student {
     }
 
     @GetMapping("/students/{id}")
-    public ResponseEntity<?> getStudent(@PathVariable int id) {
+    public ResponseEntity<StudentModel> getStudent(@PathVariable int id) {
 
         for (StudentModel student: students) {
             if (student.getId() == id) {
                 return ResponseEntity.ok(student);
             }
         }
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student with ID: " + id +" not found.");
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
     @PostMapping("/students")
-    public List<StudentModel> createStudent(@RequestBody StudentModel newStudent) {
+    public ResponseEntity<?> createStudent(@RequestBody StudentModel newStudent) {
 
         boolean exists = false;
 
         for (StudentModel student: students) {
             if (student.getId() == newStudent.getId()) {
-               exists = true;
+                exists = true;
             }
 
         }
@@ -52,9 +52,9 @@ public class Student {
                             newStudent.getId(), newStudent.getFirstName(),
                             newStudent.getLastName(),newStudent.getGPA()
                     ));
-            return students;
+            return ResponseEntity.status(HttpStatus.CREATED).body(students);
         }
-        return students; // just return all the students if someone submits a student with a same id
+        return ResponseEntity.status(HttpStatus.CONFLICT).body("A student with that ID already exists");
     }
 
     @PutMapping("/students/{id}")
