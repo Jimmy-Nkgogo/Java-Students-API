@@ -29,9 +29,6 @@ public class CourseModel {
         return this.capacity;
     }
 
-    void setId(int id) {
-        this.id = id;
-    }
     void setCourseName(String courseName) {
         this.courseName = courseName;
     }

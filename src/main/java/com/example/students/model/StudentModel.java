@@ -13,10 +13,6 @@ public class StudentModel {
         this.gpa = gpa;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
-
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
