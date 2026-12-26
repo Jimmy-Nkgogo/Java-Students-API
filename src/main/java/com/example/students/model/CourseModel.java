@@ -16,26 +16,26 @@ public class CourseModel {
         this.capacity = capacity;
     }
 
-    int getId() {
+    public int getId() {
         return this.id;
     }
-    String getCourseName() {
+    public String getCourseName() {
         return this.courseName;
     }
-    String getCourseCode() {
+    public String getCourseCode() {
         return this.courseCode;
     }
-    int getCapacity() {
+    public int getCapacity() {
         return this.capacity;
     }
 
-    void setCourseName(String courseName) {
+    public void setCourseName(String courseName) {
         this.courseName = courseName;
     }
-    void setCourseCode(String courseCode) {
+    public void setCourseCode(String courseCode) {
         this.courseCode = courseCode;
     }
-    void setCapacity(int capacity) {
+    public void setCapacity(int capacity) {
         this.capacity = capacity;
     }
 }

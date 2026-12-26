@@ -13,7 +13,7 @@ import java.util.List;
 @RestController
 public class Student {
 
-    private List<StudentModel> students = new ArrayList();
+    private List<StudentModel> students = new ArrayList<>();
 
     public Student() {
         students.add(new StudentModel(111, "Jimmy","Nkgogo",72.35));

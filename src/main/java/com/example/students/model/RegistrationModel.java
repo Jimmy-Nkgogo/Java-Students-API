@@ -16,26 +16,26 @@ public class RegistrationModel {
         this.status = status;
     }
 
-    int getId() {
+    public int getId() {
         return this.id;
     }
-    int getStudentId() {
+    public int getStudentId() {
         return this.studentId;
     }
-    int getCourseId() {
+    public int getCourseId() {
         return this.courseId;
     }
-    String getRegistrationDate() {
+    public String getRegistrationDate() {
         return this.registrationDate;
     }
-    String getStatus() {
+    public String getStatus() {
         return this.status;
     }
 
-    void setRegistrationDate(String registrationDate) {
+    public void setRegistrationDate(String registrationDate) {
         this.registrationDate = registrationDate;
     }
-    void setStatus(String status) {
+    public void setStatus(String status) {
         this.status = status;
     }
 }
