@@ -3,10 +3,7 @@ package com.example.students.controller;
 import com.example.students.model.CourseModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,5 +33,18 @@ public class Course {
             }
         }
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
+
+    @PostMapping("/courses/")
+    public ResponseEntity<?> createCourse(@RequestBody CourseModel newCourse) {
+
+        for (CourseModel course: courses) {
+            if (course.getId() == newCourse.getId()) {
+                return ResponseEntity.status(HttpStatus.CONFLICT).build();
+            }
+        }
+
+        courses.add(new CourseModel( newCourse.getId(),newCourse.getCourseName(), newCourse.getCourseCode(), newCourse.getCapacity()));
+        return ResponseEntity.status(HttpStatus.CREATED).body(courses);
     }
 }
