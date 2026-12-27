@@ -1,5 +1,6 @@
 package com.example.students.controller;
 
+import com.example.students.data.UniversityData;
 import com.example.students.model.CourseModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,7 +12,7 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class Course {
-    private List<CourseModel> courses = new ArrayList<>();
+    private List<CourseModel> courses = UniversityData.courses;
 
     public Course() {
         courses.add(new CourseModel(101, "Advanced Programming", "ADP101", 30));

@@ -1,6 +1,7 @@
 package com.example.students.controller;
 
 
+import com.example.students.data.UniversityData;
 import com.example.students.model.StudentModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,7 +14,7 @@ import java.util.List;
 @RestController
 public class Student {
 
-    private List<StudentModel> students = new ArrayList<>();
+    private List<StudentModel> students = UniversityData.students;
 
     public Student() {
         students.add(new StudentModel(111, "Jimmy","Nkgogo",72.35));
