@@ -30,19 +30,23 @@ public class Registration {
 
     @PostMapping("/registrations")
     public ResponseEntity<?> createRegistration(@RequestBody RegistrationModel newRegistration) {
-        boolean validRegistration = false;
+        boolean studentFound = false;
+        boolean courseFound = false;
+
         for (StudentModel student: students) {
             if (student.getId() == newRegistration.getStudentId()) {
-                validRegistration = true;
+                studentFound = true;
+                break;
             }
         }
         for (CourseModel course: courses) {
             if (course.getId() == newRegistration.getCourseId()) {
-                validRegistration = true;
+                courseFound = true;
+                break;
             }
         }
 
-        if (!validRegistration) {
+        if (!studentFound || !courseFound) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student ID or Course ID does not exist.");
         }
         registrations.add(
