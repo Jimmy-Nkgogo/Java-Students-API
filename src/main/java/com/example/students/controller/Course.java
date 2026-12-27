@@ -69,4 +69,15 @@ public class Course {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
+
+    @DeleteMapping("/courses/{id}")
+    public ResponseEntity<Void> deleteCourse(@PathVariable int id) {
+
+        boolean removed = courses.removeIf(course -> course.getId() == id);
+
+        if (!removed) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
+        return ResponseEntity.status(HttpStatus.OK).build();
+    }
 }
