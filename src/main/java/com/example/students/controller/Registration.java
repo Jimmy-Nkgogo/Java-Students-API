@@ -1,6 +1,7 @@
 package com.example.students.controller;
 
 import com.example.students.data.UniversityData;
+import com.example.students.model.CourseModel;
 import com.example.students.model.RegistrationModel;
 import com.example.students.model.StudentModel;
 import org.springframework.http.HttpStatus;
@@ -10,20 +11,48 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.example.students.data.UniversityData.courses;
+import static com.example.students.data.UniversityData.students;
+
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class Registration {
     private List<RegistrationModel> registrations = UniversityData.registrations;
 
     public Registration() {
-
+        registrations.add( new RegistrationModel(5,111,101,"26-12-2026","ACTIVE"));
     }
 
-//    @PostMapping("registrations/{id}")
-//    public ResponseEntity<?> createRegistration(@PathVariable int id, @RequestBody RegistrationModel newRegistration) {
-//
-//        for (RegistrationModel registration: registrations) {
-//
-//        }
-//    }
+    @GetMapping()
+    public ResponseEntity<List<RegistrationModel>> getAllRegistrations() {
+        return ResponseEntity.status(HttpStatus.OK).body(registrations);
+    }
+
+    @PostMapping("/registrations")
+    public ResponseEntity<?> createRegistration(@RequestBody RegistrationModel newRegistration) {
+        boolean validRegistration = false;
+        for (StudentModel student: students) {
+            if (student.getId() == newRegistration.getStudentId()) {
+                validRegistration = true;
+            }
+        }
+        for (CourseModel course: courses) {
+            if (course.getId() == newRegistration.getCourseId()) {
+                validRegistration = true;
+            }
+        }
+
+        if (!validRegistration) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student ID or Course ID does not exist.");
+        }
+        registrations.add(
+                new RegistrationModel(
+                        newRegistration.getId(),newRegistration.getStudentId(),
+                        newRegistration.getCourseId(), newRegistration.getRegistrationDate(), newRegistration.getStatus()
+                )
+        );
+
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(registrations);
+    }
 }
