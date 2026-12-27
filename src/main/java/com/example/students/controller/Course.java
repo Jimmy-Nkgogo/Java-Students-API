@@ -45,6 +45,28 @@ public class Course {
         }
 
         courses.add(new CourseModel( newCourse.getId(),newCourse.getCourseName(), newCourse.getCourseCode(), newCourse.getCapacity()));
-        return ResponseEntity.status(HttpStatus.CREATED).body(courses);
+        return ResponseEntity.status(HttpStatus.CREATED).body(newCourse);
+    }
+
+    @PatchMapping("/courses/{id}")
+    public ResponseEntity<?> updateCourse(@PathVariable int id, @RequestBody CourseModel updatedCourse) {
+
+        for (CourseModel course: courses) {
+            if (course.getId() == id) {
+                if (updatedCourse.getCourseName() != null  && !updatedCourse.getCourseName().isEmpty()) {
+                    course.setCourseName(updatedCourse.getCourseName());
+                }
+                if (updatedCourse.getCourseCode() != null && !updatedCourse.getCourseCode().isEmpty()) {
+                    course.setCourseCode(updatedCourse.getCourseCode());
+                }
+                if (updatedCourse.getCapacity() > 0) {
+                    course.setCapacity(updatedCourse.getCapacity());
+                }
+
+                return ResponseEntity.status(HttpStatus.OK).body(updatedCourse);
+            }
+        }
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 }
