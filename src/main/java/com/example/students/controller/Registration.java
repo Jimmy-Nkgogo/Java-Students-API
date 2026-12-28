@@ -66,8 +66,17 @@ public class Registration {
                         newRegistration.getCourseId(), newRegistration.getRegistrationDate(), newRegistration.getStatus()
                 )
         );
-
-
         return ResponseEntity.status(HttpStatus.CREATED).body(registrations);
+    }
+
+    @DeleteMapping("/registrations/{id}")
+    public ResponseEntity<?> deleteRegistration(@PathVariable int id) {
+        boolean removed = registrations.removeIf(registration -> registration.getId() == id);
+
+        if (!removed) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Registration not found");
+        }
+
+        return ResponseEntity.status(HttpStatus.OK).body(registrations);
     }
 }
