@@ -17,18 +17,19 @@ import static com.example.students.data.UniversityData.students;
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class Registration {
-    private List<RegistrationModel> registrations = UniversityData.registrations;
+    private final List<RegistrationModel> registrations = UniversityData.registrations;
+    private final String API_URL = "/registrations";
 
     public Registration() {
         registrations.add( new RegistrationModel(5,111,101,"26-12-2026","ACTIVE"));
     }
 
-    @GetMapping("/registrations")
+    @GetMapping(API_URL)
     public ResponseEntity<List<RegistrationModel>> getAllRegistrations() {
         return ResponseEntity.status(HttpStatus.OK).body(registrations);
     }
 
-    @GetMapping("/registrations/{id}")
+    @GetMapping(API_URL + "/{id}")
     public ResponseEntity<RegistrationModel> getRegistration(@PathVariable int id) {
         for (RegistrationModel registration: registrations) {
             if (registration.getId() == id) {
@@ -39,7 +40,7 @@ public class Registration {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
-    @PostMapping("/registrations")
+    @PostMapping(API_URL)
     public ResponseEntity<?> createRegistration(@RequestBody RegistrationModel newRegistration) {
         boolean studentFound = false;
         boolean courseFound = false;
@@ -69,7 +70,7 @@ public class Registration {
         return ResponseEntity.status(HttpStatus.CREATED).body(registrations);
     }
 
-    @DeleteMapping("/registrations/{id}")
+    @DeleteMapping(API_URL + "/{id}")
     public ResponseEntity<?> deleteRegistration(@PathVariable int id) {
         boolean removed = registrations.removeIf(registration -> registration.getId() == id);
 

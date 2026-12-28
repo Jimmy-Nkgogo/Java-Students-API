@@ -12,20 +12,20 @@ import java.util.List;
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class Course {
-    private List<CourseModel> courses = UniversityData.courses;
-
+    private final List<CourseModel> courses = UniversityData.courses;
+    private final String API_URL = "/courses";
     public Course() {
         courses.add(new CourseModel(101, "Advanced Programming", "ADP101", 30));
         courses.add(new CourseModel(102, "Advanced Databases", "ADB102", 25));
         courses.add(new CourseModel(103, "Business Analysis", "BA103", 40));
     }
 
-    @GetMapping("/courses")
+    @GetMapping(API_URL)
     public ResponseEntity<List<CourseModel>> getAllCourses() {
         return ResponseEntity.ok(courses);
     }
 
-    @GetMapping("/courses/{id}")
+    @GetMapping(API_URL + "/{id}")
     public ResponseEntity<CourseModel> getCourse(@PathVariable int id) {
 
         for (CourseModel course: courses) {
@@ -36,7 +36,7 @@ public class Course {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
-    @PostMapping("/courses/")
+    @PostMapping(API_URL)
     public ResponseEntity<?> createCourse(@RequestBody CourseModel newCourse) {
 
         for (CourseModel course: courses) {
@@ -49,7 +49,7 @@ public class Course {
         return ResponseEntity.status(HttpStatus.CREATED).body(newCourse);
     }
 
-    @PatchMapping("/courses/{id}")
+    @PatchMapping(API_URL + "/{id}")
     public ResponseEntity<?> updateCourse(@PathVariable int id, @RequestBody CourseModel updatedCourse) {
 
         for (CourseModel course: courses) {
@@ -71,7 +71,7 @@ public class Course {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
-    @DeleteMapping("/courses/{id}")
+    @DeleteMapping(API_URL + "/{id}")
     public ResponseEntity<Void> deleteCourse(@PathVariable int id) {
 
         boolean removed = courses.removeIf(course -> course.getId() == id);
