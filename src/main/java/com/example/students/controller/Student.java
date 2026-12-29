@@ -7,26 +7,26 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController
 public class Student {
 
-    private List<StudentModel> students = UniversityData.students;
+    private final List<StudentModel> students = UniversityData.students;
+    private final String API_URL = "/students";
 
     public Student() {
         students.add(new StudentModel(111, "Jimmy","Nkgogo",72.35));
         students.add(new StudentModel(222, "Delon","King",85.55));
     }
 
-    @GetMapping("/students")
+    @GetMapping(API_URL)
     public ResponseEntity<List<StudentModel>> getAllStudents() {
         return ResponseEntity.ok(students);
     }
 
-    @GetMapping("/students/{id}")
+    @GetMapping(API_URL + "/{id}")
     public ResponseEntity<StudentModel> getStudent(@PathVariable int id) {
 
         for (StudentModel student: students) {
@@ -37,7 +37,7 @@ public class Student {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
-    @PostMapping("/students")
+    @PostMapping(API_URL)
     public ResponseEntity<?> createStudent(@RequestBody StudentModel newStudent) {
 
         boolean exists = false;
@@ -60,7 +60,7 @@ public class Student {
         return ResponseEntity.status(HttpStatus.CONFLICT).body("A student with that ID already exists");
     }
 
-    @PutMapping("/students/{id}")
+    @PutMapping(API_URL + "/{id}")
     public ResponseEntity<?> updateStudent(@PathVariable int id, @RequestBody StudentModel updatedStudent) {
 
         for (StudentModel student: students) {
@@ -76,7 +76,7 @@ public class Student {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
-    @DeleteMapping("/students/{id}")
+    @DeleteMapping(API_URL + "/{id}")
     public ResponseEntity<Void> deleteStudent(@PathVariable int id) {
 
         boolean removed = students.removeIf(student -> student.getId() == id);
