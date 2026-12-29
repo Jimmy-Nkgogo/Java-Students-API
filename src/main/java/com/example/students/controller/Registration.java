@@ -69,6 +69,22 @@ public class Registration {
         return ResponseEntity.status(HttpStatus.CREATED).body(registrations);
     }
 
+    @PatchMapping(API_URL + "/{id}")
+    public ResponseEntity<?> updateRegistration(@PathVariable int id, @RequestBody RegistrationModel updatedRegistration) {
+        boolean updated = false;
+        for (RegistrationModel registrationModel: registrations) {
+            if (registrationModel.getId() == updatedRegistration.getId()) {
+                updated = true;
+                break;
+            }
+        }
+
+        if (!updated) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("A registration with that ID doesn't exist");
+        }
+        return ResponseEntity.status(HttpStatus.OK).body(registrations);
+    }
+
     @DeleteMapping(API_URL + "/{id}")
     public ResponseEntity<?> deleteRegistration(@PathVariable int id) {
         boolean removed = registrations.removeIf(registration -> registration.getId() == id);
