@@ -19,10 +19,6 @@ public class Registration {
     private final List<RegistrationModel> registrations = UniversityData.registrations;
     private final String API_URL = "/registrations";
 
-    public Registration() {
-        registrations.add( new RegistrationModel(5,111,101,"26-12-2026","ACTIVE"));
-    }
-
     @GetMapping(API_URL)
     public ResponseEntity<List<RegistrationModel>> getAllRegistrations() {
         return ResponseEntity.status(HttpStatus.OK).body(registrations);
@@ -32,7 +28,7 @@ public class Registration {
     public ResponseEntity<RegistrationModel> getRegistration(@PathVariable int id) {
         for (RegistrationModel registration: registrations) {
             if (registration.getId() == id) {
-                return ResponseEntity.status(HttpStatus.FOUND).body(registration);
+                return ResponseEntity.status(HttpStatus.OK).body(registration);
             }
         }
 

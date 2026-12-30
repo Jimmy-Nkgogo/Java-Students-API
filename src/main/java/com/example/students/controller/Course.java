@@ -13,11 +13,6 @@ import java.util.List;
 public class Course {
     private final List<CourseModel> courses = UniversityData.courses;
     private final String API_URL = "/courses";
-    public Course() {
-        courses.add(new CourseModel(101, "Advanced Programming", "ADP101", 30));
-        courses.add(new CourseModel(102, "Advanced Databases", "ADB102", 25));
-        courses.add(new CourseModel(103, "Business Analysis", "BA103", 40));
-    }
 
     @GetMapping(API_URL)
     public ResponseEntity<List<CourseModel>> getAllCourses() {
@@ -29,7 +24,7 @@ public class Course {
 
         for (CourseModel course: courses) {
             if (course.getId() == id) {
-                return ResponseEntity.status(HttpStatus.FOUND).body(course);
+                return ResponseEntity.status(HttpStatus.OK).body(course);
             }
         }
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();

@@ -16,11 +16,6 @@ public class Student {
     private final List<StudentModel> students = UniversityData.students;
     private final String API_URL = "/students";
 
-    public Student() {
-        students.add(new StudentModel(111, "Jimmy","Nkgogo",72.35));
-        students.add(new StudentModel(222, "Delon","King",85.55));
-    }
-
     @GetMapping(API_URL)
     public ResponseEntity<List<StudentModel>> getAllStudents() {
         return ResponseEntity.ok(students);
