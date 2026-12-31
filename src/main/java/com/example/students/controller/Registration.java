@@ -69,7 +69,7 @@ public class Registration {
     public ResponseEntity<?> updateRegistration(@PathVariable int id, @RequestBody RegistrationModel updatedRegistration) {
         boolean registrationExists = false;
         boolean studentExists = false;
-
+        boolean courseExists = false;
         for (RegistrationModel registrationModel: registrations) {
             if (registrationModel.getId() == id) {
                 registrationExists = true;
@@ -84,6 +84,13 @@ public class Registration {
             }
         }
 
+        for (CourseModel course: courses) {
+            if (course.getId() == updatedRegistration.getCourseId()) {
+                courseExists = true;
+                break;
+            }
+        }
+
         if (!registrationExists) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("A registration with that ID doesn't exist");
         }
@@ -91,6 +98,16 @@ public class Registration {
         if (!studentExists) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("A student with that ID doesn't exist");
         }
+        if (!courseExists) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("A course with that ID doesn't exist");
+        }
+
+        for (RegistrationModel registration: registrations) {
+            registration.setStatus(updatedRegistration.getStatus());
+            registration.setRegistrationDate(updatedRegistration.getRegistrationDate());
+
+        }
+
         return ResponseEntity.status(HttpStatus.OK).body(registrations);
     }
 
