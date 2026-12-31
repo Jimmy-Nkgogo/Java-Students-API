@@ -67,16 +67,29 @@ public class Registration {
 
     @PatchMapping(API_URL + "/{id}")
     public ResponseEntity<?> updateRegistration(@PathVariable int id, @RequestBody RegistrationModel updatedRegistration) {
-        boolean updated = false;
+        boolean registrationExists = false;
+        boolean studentExists = false;
+
         for (RegistrationModel registrationModel: registrations) {
-            if (registrationModel.getId() == updatedRegistration.getId()) {
-                updated = true;
+            if (registrationModel.getId() == id) {
+                registrationExists = true;
                 break;
             }
         }
 
-        if (!updated) {
+        for (StudentModel student: students) {
+            if (student.getId() == updatedRegistration.getStudentId()) {
+                studentExists = true;
+                break;
+            }
+        }
+
+        if (!registrationExists) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("A registration with that ID doesn't exist");
+        }
+
+        if (!studentExists) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("A student with that ID doesn't exist");
         }
         return ResponseEntity.status(HttpStatus.OK).body(registrations);
     }
