@@ -4,6 +4,7 @@ import com.example.students.data.UniversityData;
 import com.example.students.model.CourseModel;
 import com.example.students.model.RegistrationModel;
 import com.example.students.model.StudentModel;
+import com.example.students.service.RegistrationService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +19,11 @@ import static com.example.students.data.UniversityData.students;
 public class Registration {
     private final List<RegistrationModel> registrations = UniversityData.registrations;
     private final String API_URL = "/registrations";
+    private final RegistrationService registrationService;
+
+    public Registration(RegistrationService registrationService) {
+        this.registrationService = registrationService;
+    }
 
     @GetMapping(API_URL)
     public ResponseEntity<List<RegistrationModel>> getAllRegistrations() {
