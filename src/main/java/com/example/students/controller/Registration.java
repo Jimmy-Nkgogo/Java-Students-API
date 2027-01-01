@@ -109,9 +109,10 @@ public class Registration {
         }
 
         for (RegistrationModel registration: registrations) {
-            registration.setStatus(updatedRegistration.getStatus());
-            registration.setRegistrationDate(updatedRegistration.getRegistrationDate());
-
+            if (registration.getId() == id) {
+                registration.setStatus(updatedRegistration.getStatus());
+                registration.setRegistrationDate(updatedRegistration.getRegistrationDate());
+            }
         }
 
         return ResponseEntity.status(HttpStatus.OK).body(registrations);
